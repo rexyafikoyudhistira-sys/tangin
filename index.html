@@ -445,7 +445,10 @@
   }
   function assignMedia(m){
     const target=$("mediaTarget").value;
-    if(target==="auto"){const pool=m.type==="video"?state.media.videos:state.media.images; pool.forEach((item,i)=>{const w=state.worms[i%state.worms.length]; setHead(w,item)}); toast("Media distributed automatically")}
+    if(target==="auto"){
+      if(!state.worms.length){toast("Add a worm before assigning media"); return}
+      const pool=m.type==="video"?state.media.videos:state.media.images; pool.forEach((item,i)=>{const w=state.worms[i%state.worms.length]; if(w)setHead(w,item)}); toast("Media distributed automatically")
+    }
     else {const w=state.worms.find(x=>x.id===target); if(w){setHead(w,m);toast("Head assigned to "+w.name)}}
     renderWormEditor();
   }
